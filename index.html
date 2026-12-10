@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>AI Crypto Trading Pro V5</title>
+  <meta name="description" content="منصة تحليل فني للعملات الرقمية باستخدام بيانات السوق العامة من Binance.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">₿</span><span>AI Crypto <b>Trading Pro</b><small>V5 · Market Intelligence</small></span></a>
+    <div class="top-actions"><span id="connection" class="status pending">● جارٍ التحقق من الاتصال</span><button id="refreshBtn" class="btn btn-primary">تحديث البيانات ↻</button></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">BINANCE MARKET ANALYZER</p><h1>حلّل السوق قبل اتخاذ القرار.</h1><p class="muted">بيانات سوق عامة، مؤشرات فنية، وخطة مخاطرة واضحة — دون تنفيذ صفقات حقيقية.</p></div>
+      <div class="hero-chip"><span class="pulse"></span> تحليل فني مباشر عند توفر API</div>
+    </section>
+    <section class="stats-grid">
+      <article class="stat"><span>السعر الحالي</span><strong id="price">—</strong><small id="priceChange">اختر العملة وابدأ التحليل</small></article>
+      <article class="stat"><span>RSI (14)</span><strong id="rsi">—</strong><small id="rsiLabel">على إطار 15 دقيقة</small></article>
+      <article class="stat"><span>اتجاه EMA</span><strong id="trend">—</strong><small>EMA 9 مقابل EMA 21</small></article>
+      <article class="stat"><span>MACD</span><strong id="macd">—</strong><small id="macdLabel">تقاطع / زخم</small></article>
+    </section>
+    <section class="layout">
+      <div class="panel main-panel">
+        <div class="panel-head"><div><p class="eyebrow">TECHNICAL ANALYSIS</p><h2>تحليل العملة</h2></div><span class="live-dot">● بيانات السوق</span></div>
+        <div class="controls">
+          <label>العملة
+            <select id="symbol">
+              <option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>ADAUSDT</option><option>DOGEUSDT</option><option>LINKUSDT</option><option>AVAXUSDT</option><option>TRXUSDT</option>
+            </select>
+          </label>
+          <label>الإطار الزمني
+            <select id="interval"><option value="15m">15 دقيقة</option><option value="5m">5 دقائق</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option><option value="1d">يومي</option></select>
+          </label>
+          <label>رأس المال (USDT)<input id="capital" type="number" min="1" step="1" value="100"></label>
+          <label>المخاطرة %<input id="riskPct" type="number" min="0.1" max="5" step="0.1" value="1"></label>
+        </div>
+        <div class="signal-box">
+          <div><span class="muted">إشارة النظام</span><h2 id="signal" class="signal-wait">انتظار البيانات</h2><p id="signalReason" class="muted">الإشارة مبنية على قواعد فنية وليست ضماناً للربح.</p></div>
+          <div class="confidence"><strong id="score">—</strong><span>نقاط توافق</span></div>
+        </div>
+        <div class="levels">
+          <div><span>منطقة الدخول المرجعية</span><b id="entry">—</b></div>
+          <div><span>وقف الخسارة</span><b id="stop">—</b></div>
+          <div><span>هدف 1 (1R)</span><b id="target1">—</b></div>
+          <div><span>هدف 2 (2R)</span><b id="target2">—</b></div>
+        </div>
+        <div class="risk-note" id="riskNote">أدخل رأس المال ونسبة المخاطرة لحساب حجم الصفقة بعد تحميل البيانات.</div>
+        <div class="chart-head"><h3>آخر إغلاقات السعر</h3><span id="chartMeta">—</span></div>
+        <div id="chart" class="chart" aria-label="رسم بياني مبسط لآخر أسعار الإغلاق"><div class="empty">سيظهر الرسم بعد تحميل البيانات</div></div>
+        <p class="disclaimer">تنبيه: هذا الموقع أداة معلومات وتحليل فني فقط، وليس نصيحة استثمارية. قد تتأخر البيانات أو تفشل الاتصالات. تحقق من السعر والتنفيذ على Binance قبل أي قرار. لا تستخدم الرافعة المالية اعتماداً على هذه الإشارات وحدها.</p>
+      </div>
+      <aside class="panel side-panel">
+        <div class="panel-head"><div><p class="eyebrow">MARKET SCANNER</p><h2>مراقبة السوق</h2></div><button id="scanBtn" class="btn btn-ghost">فحص السوق</button></div>
+        <p class="muted small">قائمة أولية حسب حجم التداول خلال 24 ساعة، وليست توصيات شراء.</p>
+        <div id="scanner" class="scanner"><div class="empty">اضغط «فحص السوق» لتحميل القائمة</div></div>
+        <div class="divider"></div>
+        <h3>قواعد قراءة الإشارة</h3>
+        <ul class="rules"><li><b>LONG:</b> توافق إيجابي بين الاتجاه والزخم.</li><li><b>SHORT:</b> توافق سلبي بين الاتجاه والزخم.</li><li><b>WAIT:</b> المؤشرات متضاربة أو غير كافية.</li></ul>
+        <div class="api-foot"><span class="api-icon">↗</span><span><b>مصدر البيانات</b><small>Binance Public Market Data API</small></span></div>
+      </aside>
+    </section>
+    <footer>AI Crypto Trading Pro V5 <span>نسخة تجريبية · لا تتصل بحسابك ولا تحتاج API Secret</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
